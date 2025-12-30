@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yahya - Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0e27;
+            color: #00ff41;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .code-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.15;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #00ff41;
+            pointer-events: none;
+        }
+
+        .code-line {
+            white-space: pre;
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .terminal-window {
+            background: rgba(10, 14, 39, 0.95);
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+        }
+
+        .terminal-header {
+            background: rgba(0, 255, 65, 0.1);
+            padding: 10px 15px;
+            border-bottom: 1px solid #00ff41;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00ff41;
+        }
+
+        .terminal-content {
+            padding: 30px;
+        }
+
+        .prompt {
+            color: #00ff41;
+            font-weight: bold;
+        }
+
+        .command {
+            color: #0af;
+            display: inline;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #00ff41;
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+            margin-bottom: 10px;
+        }
+
+        h1::before {
+            content: "> ";
+        }
+
+        .info-line {
+            margin: 8px 0;
+            font-size: 1.1em;
+        }
+
+        .label {
+            color: #0af;
+        }
+
+        .value {
+            color: #fff;
+        }
+
+        h2 {
+            color: #00ff41;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #00ff41;
+            padding-bottom: 8px;
+        }
+
+        h2::before {
+            content: "$ ";
+        }
+
+        .text-content {
+            color: #c9d1d9;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-box {
+            background: rgba(0, 255, 65, 0.05);
+            border: 2px solid #00ff41;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            color: #00ff41;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-box:hover {
+            background: rgba(0, 255, 65, 0.15);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+        }
+
+        .project-list {
+            list-style: none;
+        }
+
+        .project {
+            background: rgba(0, 175, 255, 0.05);
+            border-left: 4px solid #0af;
+            padding: 20px;
+            margin-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .project:hover {
+            background: rgba(0, 175, 255, 0.1);
+            transform: translateX(-8px);
+            border-left-width: 8px;
+        }
+
+        .project-name {
+            color: #0af;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+
+        .project-name::before {
+            content: "// ";
+        }
+
+        .project-details {
+            color: #c9d1d9;
+            line-height: 1.7;
+        }
+
+        .footer-terminal {
+            text-align: center;
+            padding: 25px;
+            color: #00ff41;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .terminal-content {
+                padding: 20px;
+            }
+            
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="code-bg">
+        <div class="code-line">function initServer() { const express = require('express'); const app = express(); }</div>
+        <div class="code-line">if (user.isAuthenticated()) { return next(); } else { res.redirect('/login'); }</div>
+        <div class="code-line">const Discord = require('discord.js'); const client = new Discord.Client();</div>
+        <div class="code-line">for (let i = 0; i < players.length; i++) { updatePlayerData(players[i]); }</div>
+        <div class="code-line">async function fetchData() { const response = await fetch(apiUrl); return response.json(); }</div>
+        <div class="code-line">local vehicle = createVehicle(411, x, y, z) setElementHealth(vehicle, 1000)</div>
+        <div class="code-line">app.get('/api/data', (req, res) => { res.json({ status: 'success', data: getData() }); });</div>
+        <div class="code-line">import pandas as pd; df = pd.read_csv('data.csv'); print(df.head())</div>
+        <div class="code-line">const config = { token: process.env.TOKEN, prefix: '!', color: '#00ff41' };</div>
+        <div class="code-line">while True: user_input = input('> '); process_command(user_input)</div>
+        <div class="code-line">function gameLoop() { update(); render(); requestAnimationFrame(gameLoop); }</div>
+        <div class="code-line">const handleClick = (event) => { event.preventDefault(); submitForm(formData); };</div>
+        <div class="code-line">addEventHandler('onPlayerJoin', root, function() notifyAdmins(source) end)</div>
+        <div class="code-line">db.collection('users').find({ active: true }).toArray((err, docs) => { console.log(docs); });</div>
+        <div class="code-line">class Player { constructor(name, level) { this.name = name; this.level = level; } }</div>
+        <div class="code-line">function initServer() { const express = require('express'); const app = express(); }</div>
+        <div class="code-line">if (user.isAuthenticated()) { return next(); } else { res.redirect('/login'); }</div>
+        <div class="code-line">const Discord = require('discord.js'); const client = new Discord.Client();</div>
+        <div class="code-line">for (let i = 0; i < players.length; i++) { updatePlayerData(players[i]); }</div>
+        <div class="code-line">async function fetchData() { const response = await fetch(apiUrl); return response.json(); }</div>
+    </div>
+
+    <div class="container">
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+            </div>
+            <div class="terminal-content">
+                <h1>يحيى<span class="cursor">_</span></h1>
+                <div class="info-line"><span class="label">المهنة:</span> <span class="value">مطور ومبرمج</span></div>
+                <div class="info-line"><span class="label">العمر:</span> <span class="value">17</span></div>
+                <div class="info-line"><span class="label">الموقع:</span> <span class="value">🇯🇴 الأردن</span></div>
+            </div>
+        </div>
+
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+            </div>
+            <div class="terminal-content">
+                <h2>whoami</h2>
+                <p class="text-content">
+                    هلا! انا يحيى، عمري 17 سنة من الاردن. بشتغل بالبرمجة من فترة طويلة وتعلمت لغات كتير.
+                    كنت صاحب سيرفرات مشهورة، وده خلاني اتعلم كتير عن الادارة والتعامل مع الكوميونتي الكبير.
+                    بحب اطور حاجات جديدة واجرب تقنيات مختلفة، من الالعاب للبوتات لحد السيرفرات الكاملة.
+                </p>
+            </div>
+        </div>
+
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+            </div>
+            <div class="terminal-content">
+                <h2>ls skills/</h2>
+                <div class="skills-container">
+                    <div class="skill-box">HTML</div>
+                    <div class="skill-box">CSS</div>
+                    <div class="skill-box">Lua</div>
+                    <div class="skill-box">Node.js</div>
+                    <div class="skill-box">Python</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-window">
+            <div class="terminal-header">
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+            </div>
+            <div class="terminal-content">
+                <h2>cat projects.txt</h2>
+                <ul class="project-list">
+                    <li class="project">
+                        <div class="project-name">كنت فيسيرفرات مشهورة</div>
+                        <div class="project-details">
+                            كنت من اصحاب سيرفرات كبيرة ومشهورة، اشتغلت على الادارة وبناء المجتمع وتطوير السيرفر باستمرار
+                        </div>
+                    </li>
+                    <li class="project">
+                        <div class="project-name">تصميم في روبلكس</div>
+                        <div class="project-details">
+                            سويت تصميمات مختلفة داخل روبلكس، من سكربتات ومباني لحد تصميم عناصر الالعاب
+                        </div>
+                    </li>
+                    <li class="project">
+                        <div class="project-name">بوتات ديسكورد</div>
+                        <div class="project-details">
+                            طورت بوتات للديسكورد باستخدام Node.js وبايثون، بوتات  
+                        </div>
+                    </li>
+                    <li class="project">
+                        <div class="project-name">مطور العاب MTA</div>
+                        <div class="project-details">
+                            اشتغلت كمطور على MTA San Andreas، كتبت سكربتات بلغة Lua وسويت  سكربتات  مختلفة
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="terminal-window footer-terminal">
+            <div class="terminal-header">
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+                <div class="terminal-btn"></div>
+            </div>
+            <div class="terminal-content">
+                <p><span class="prompt">yahea@developer:~$</span> <span class="command">echo "THE BEST"</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const codeBg = document.querySelector('.code-bg');
+        const codeLines = Array.from(document.querySelectorAll('.code-line'));
+        
+        setInterval(() => {
+            codeLines.forEach((line, index) => {
+                line.style.animationDelay = `${index * 2}s`;
+            });
+        }, 1000);
+    </script>
+</body>
+</html>
